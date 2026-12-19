@@ -1,0 +1,24 @@
+# Plantilla para un contenedor propio que el exporter sí pueda ver (corre como root del sistema).
+[Unit]
+Description=Mi servicio
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=docker.io/library/IMAGEN:VERSION_FIJA
+ContainerName=mi-servicio
+User=1000
+Group=1000
+Volume=/var/home/core/mi-servicio:/data:Z
+WorkingDir=/data
+PublishPort=PUERTO:PUERTO
+DropCapability=ALL
+NoNewPrivileges=true
+PodmanArgs=--memory=2g --pids-limit=500
+
+[Service]
+Restart=on-failure
+
+# Quitar el comentario si debe arrancar al encender el equipo:
+# [Install]
+# WantedBy=multi-user.target

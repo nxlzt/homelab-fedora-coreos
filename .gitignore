@@ -1,0 +1,7 @@
+# Nada de esto debe subirse al repositorio
+*.iso
+config.ign
+config.bu
+*.key
+id_*
+!*.pub.example

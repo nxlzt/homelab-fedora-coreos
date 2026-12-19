@@ -1,0 +1,23 @@
+[Unit]
+Description=cAdvisor
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=ghcr.io/google/cadvisor:v0.61.1
+ContainerName=cadvisor
+PublishPort=8081:8080
+PodmanArgs=--privileged --cgroupns=host --pid=host
+SecurityLabelDisable=true
+Volume=/:/rootfs:ro
+Volume=/sys:/sys:ro
+Volume=/sys/fs/cgroup:/sys/fs/cgroup:ro
+Volume=/var/lib/containers:/var/lib/containers:ro
+Volume=/dev/disk:/dev/disk:ro
+Exec=--docker_only=false --housekeeping_interval=15s
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

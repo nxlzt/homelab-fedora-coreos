@@ -1,0 +1,25 @@
+# Cambiar las IPs por las de cada equipo. Agregar un bloque por cada PC.
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: node
+    static_configs:
+      - targets: ['192.168.1.10:9100']
+        labels: { host: pc-1 }
+      - targets: ['192.168.1.11:9100']
+        labels: { host: pc-2 }
+
+  - job_name: cadvisor
+    static_configs:
+      - targets: ['192.168.1.10:8081']
+        labels: { host: pc-1 }
+      - targets: ['192.168.1.11:8081']
+        labels: { host: pc-2 }
+
+  - job_name: podman
+    static_configs:
+      - targets: ['192.168.1.10:9882']
+        labels: { host: pc-1 }
+      - targets: ['192.168.1.11:9882']
+        labels: { host: pc-2 }

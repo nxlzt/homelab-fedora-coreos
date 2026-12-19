@@ -1,0 +1,19 @@
+[Unit]
+Description=Prometheus
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=quay.io/prometheus/prometheus:latest
+ContainerName=prometheus
+PublishPort=9090:9090
+SecurityLabelDisable=true
+Volume=/etc/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+Volume=prometheus-data:/prometheus
+Exec=--config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus --storage.tsdb.retention.time=30d
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

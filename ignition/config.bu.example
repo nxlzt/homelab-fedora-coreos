@@ -1,0 +1,9 @@
+# Copiar como config.bu y completar. NO subir config.bu al repositorio.
+variant: fcos
+version: 1.6.0
+passwd:
+  users:
+    - name: core
+      ssh_authorized_keys:
+        - ssh-ed25519 AAAA...TU_LLAVE_PUBLICA
+      password_hash: 'HASH_GENERADO_CON_MKPASSWD'

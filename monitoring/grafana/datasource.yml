@@ -1,0 +1,8 @@
+# Va en /etc/grafana/provisioning/datasources/prometheus.yml del equipo de monitoreo
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    type: prometheus
+    access: proxy
+    url: http://192.168.1.11:9090
+    isDefault: true

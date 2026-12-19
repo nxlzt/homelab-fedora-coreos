@@ -1,0 +1,19 @@
+[Unit]
+Description=Node Exporter
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=quay.io/prometheus/node-exporter:latest
+ContainerName=node-exporter
+Network=host
+PodmanArgs=--pid=host
+SecurityLabelDisable=true
+Volume=/:/host:ro,rslave
+Exec=--path.rootfs=/host
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
