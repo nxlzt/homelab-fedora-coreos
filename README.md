@@ -49,7 +49,8 @@ docs/                     Guías paso a paso
 
 La configuración que se usa al arrancar desde la USB **no se guarda sola en el disco**. Hay que pasarla de forma explícita durante la instalación (`--ignition-file`). Si no se hace, al primer reinicio no habrá acceso al equipo. La guía de instalación incluye una verificación para confirmarlo antes de apagar.
 
-## Antes de subir cambios
+## Un aviso importante
 
-No subir nunca la ISO personalizada, el archivo `config.ign`, el hash de contraseña ni llaves privadas. El `.gitignore` ya cubre lo más común.
+Si copias este proyecto, no publiques nunca tu ISO personalizada, tu `config.ign`, el hash de contraseña ni tus llaves privadas. El `.gitignore` ya cubre lo más común.
+
 # homelab-fedora-coreos
